@@ -1,0 +1,76 @@
+{
+    "name": "@plurnk/plurnk-mimetypes-text-swift",
+    "version": "2.0.1",
+    "description": "text/x-swift mimetype handler for plurnk-service. Tier 2: tree-sitter-swift grammar built to WASM and shipped pre-built in this package. Covers Swift 6 features (macros, parameter packs, typed throws, noncopyable types, ownership modifiers).",
+    "type": "module",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "plurnk": {
+        "kind": "mimetype",
+        "handlers": [
+            {
+                "name": "text/x-swift",
+                "glyph": "🦅",
+                "extensions": [
+                    ".swift"
+                ],
+                "revision": "1"
+            }
+        ]
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json",
+        "./swift.wasm": "./swift.wasm"
+    },
+    "files": [
+        "dist/**/*",
+        "swift.wasm",
+        ".swift-grammar-pin",
+        "README.md"
+    ],
+    "scripts": {
+        "build:wasm": "node scripts/build-wasm.mjs",
+        "build:dist": "tsc -p tsconfig.build.json",
+        "build": "npm run build:dist",
+        "test:lint": "tsc --noEmit",
+        "test:unit": "node --test src/**/*.test.ts",
+        "test": "npm run test:lint && npm run test:unit",
+        "verify:wasm": "node scripts/verify-wasm.mjs",
+        "prepublishOnly": "npm test"
+    },
+    "dependencies": {
+        "web-tree-sitter": "^0.27.3"
+    },
+    "devDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.2.2",
+        "@types/node": "^26.6.12",
+        "tree-sitter-cli": "0.27.3",
+        "typescript": "^7.0.2"
+    },
+    "peerDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/plurnk/plurnk-mimetypes-extra.git",
+        "directory": "plurnk-mimetypes-text-swift"
+    },
+    "homepage": "https://github.com/plurnk/plurnk-mimetypes-extra/tree/main/plurnk-mimetypes-text-swift#readme",
+    "keywords": [
+        "plurnk",
+        "mimetype",
+        "swift"
+    ],
+    "bugs": {
+        "url": "https://github.com/plurnk/plurnk-mimetypes-extra/issues"
+    }
+}

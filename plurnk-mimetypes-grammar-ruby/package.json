@@ -1,0 +1,56 @@
+{
+    "name": "@plurnk/plurnk-mimetypes-grammar-ruby",
+    "version": "2.0.0",
+    "description": "Pre-built tree-sitter-ruby WASM grammar for @plurnk/plurnk-mimetypes.",
+    "type": "module",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "exports": {
+        ".": {
+            "default": "./index.js"
+        },
+        "./package.json": "./package.json",
+        "./ruby.wasm": "./ruby.wasm"
+    },
+    "files": [
+        "ruby.wasm",
+        ".grammar-source",
+        ".grammar-pin",
+        "index.js",
+        "README.md"
+    ],
+    "scripts": {
+        "build:wasm": "node scripts/build-wasm.mjs",
+        "verify:wasm": "node scripts/verify-wasm.mjs",
+        "update:pin": "node scripts/update-pin.mjs",
+        "update": "npm run update:pin && npm run build:wasm && npm run verify:wasm",
+        "test": "npm run verify:wasm"
+    },
+    "devDependencies": {
+        "tree-sitter-cli": "0.27.3"
+    },
+    "peerDependencies": {
+        "web-tree-sitter": "^0.25.0 || ^0.26.0 || ^0.27.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/plurnk/plurnk-mimetypes-extra.git",
+        "directory": "plurnk-mimetypes-grammar-ruby"
+    },
+    "homepage": "https://github.com/plurnk/plurnk-mimetypes-extra/tree/main/plurnk-mimetypes-grammar-ruby#readme",
+    "keywords": [
+        "plurnk",
+        "mimetype",
+        "tree-sitter",
+        "wasm",
+        "ruby"
+    ],
+    "bugs": {
+        "url": "https://github.com/plurnk/plurnk-mimetypes-extra/issues"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "name": "@plurnk/plurnk-mimetypes-text-vim",
+    "version": "2.0.1",
+    "description": "text/x-vim (Vimscript) mimetype handler for plurnk-service. Hand-rolled line scanner; no parser dependency.",
+    "type": "module",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "plurnk": {
+        "kind": "mimetype",
+        "handlers": [
+            {
+                "name": "text/x-vim",
+                "glyph": "📗",
+                "extensions": [
+                    ".vim",
+                    ".vimrc",
+                    ".gvimrc",
+                    "vimrc",
+                    "gvimrc",
+                    "_vimrc",
+                    "_gvimrc"
+                ],
+                "revision": "1"
+            }
+        ]
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist/**/*",
+        "README.md"
+    ],
+    "scripts": {
+        "test:lint": "tsc --noEmit",
+        "test:unit": "node --test src/**/*.test.ts",
+        "test": "npm run test:lint && npm run test:unit",
+        "build:dist": "tsc -p tsconfig.build.json",
+        "build": "npm run build:dist",
+        "prepublishOnly": "npm test"
+    },
+    "devDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.2.2",
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2"
+    },
+    "peerDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/plurnk/plurnk-mimetypes-extra.git",
+        "directory": "plurnk-mimetypes-text-vim"
+    },
+    "homepage": "https://github.com/plurnk/plurnk-mimetypes-extra/tree/main/plurnk-mimetypes-text-vim#readme",
+    "keywords": [
+        "plurnk",
+        "mimetype",
+        "vim"
+    ],
+    "bugs": {
+        "url": "https://github.com/plurnk/plurnk-mimetypes-extra/issues"
+    }
+}

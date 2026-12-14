@@ -1,0 +1,79 @@
+{
+    "name": "@plurnk/plurnk-mimetypes-text-perl",
+    "version": "2.0.1",
+    "description": "text/x-perl mimetype handler for plurnk-service. Tier 2: tree-sitter-perl grammar built to WASM and shipped pre-built. Covers packages, subroutines (with signatures), and variable declarations.",
+    "type": "module",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "plurnk": {
+        "kind": "mimetype",
+        "handlers": [
+            {
+                "name": "text/x-perl",
+                "glyph": "🐪",
+                "extensions": [
+                    ".pl",
+                    ".pm",
+                    ".t",
+                    ".pod"
+                ],
+                "revision": "1"
+            }
+        ]
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json",
+        "./perl.wasm": "./perl.wasm"
+    },
+    "files": [
+        "dist/**/*",
+        "perl.wasm",
+        ".perl-grammar-pin",
+        "README.md"
+    ],
+    "scripts": {
+        "build:wasm": "node scripts/build-wasm.mjs",
+        "build:dist": "tsc -p tsconfig.build.json",
+        "build": "npm run build:dist",
+        "test:lint": "tsc --noEmit",
+        "test:unit": "node --test src/**/*.test.ts",
+        "test": "npm run test:lint && npm run test:unit",
+        "verify:wasm": "node scripts/verify-wasm.mjs",
+        "prepublishOnly": "npm test"
+    },
+    "dependencies": {
+        "web-tree-sitter": "^0.27.3"
+    },
+    "devDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.2.2",
+        "@types/node": "^26.6.12",
+        "tree-sitter-cli": "0.27.3",
+        "typescript": "^7.0.2"
+    },
+    "peerDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/plurnk/plurnk-mimetypes-extra.git",
+        "directory": "plurnk-mimetypes-text-perl"
+    },
+    "homepage": "https://github.com/plurnk/plurnk-mimetypes-extra/tree/main/plurnk-mimetypes-text-perl#readme",
+    "keywords": [
+        "plurnk",
+        "mimetype",
+        "perl"
+    ],
+    "bugs": {
+        "url": "https://github.com/plurnk/plurnk-mimetypes-extra/issues"
+    }
+}

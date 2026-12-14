@@ -1,0 +1,61 @@
+{
+    "name": "@plurnk/plurnk-mimetypes-grammar-python",
+    "version": "2.0.0",
+    "description": "Pre-built tree-sitter-python WASM grammar for @plurnk/plurnk-mimetypes. Install this package to enable Python (text/x-python) support in plurnk-service.",
+    "type": "module",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "exports": {
+        ".": {
+            "default": "./index.js"
+        },
+        "./package.json": "./package.json",
+        "./python.wasm": "./python.wasm"
+    },
+    "files": [
+        "python.wasm",
+        ".grammar-source",
+        ".grammar-pin",
+        "index.js",
+        "README.md"
+    ],
+    "scripts": {
+        "build:wasm": "node scripts/build-wasm.mjs",
+        "verify:wasm": "node scripts/verify-wasm.mjs",
+        "update:pin": "node scripts/update-pin.mjs",
+        "update": "npm run update:pin && npm run build:wasm && npm run verify:wasm",
+        "test": "npm run verify:wasm"
+    },
+    "devDependencies": {
+        "tree-sitter-cli": "0.27.3"
+    },
+    "peerDependencies": {
+        "web-tree-sitter": "^0.25.0 || ^0.26.0 || ^0.27.0"
+    },
+    "peerDependenciesMeta": {
+        "web-tree-sitter": {
+            "optional": false
+        }
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/plurnk/plurnk-mimetypes-extra.git",
+        "directory": "plurnk-mimetypes-grammar-python"
+    },
+    "homepage": "https://github.com/plurnk/plurnk-mimetypes-extra/tree/main/plurnk-mimetypes-grammar-python#readme",
+    "keywords": [
+        "plurnk",
+        "mimetype",
+        "tree-sitter",
+        "wasm",
+        "python"
+    ],
+    "bugs": {
+        "url": "https://github.com/plurnk/plurnk-mimetypes-extra/issues"
+    }
+}

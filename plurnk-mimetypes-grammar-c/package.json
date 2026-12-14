@@ -1,0 +1,56 @@
+{
+    "name": "@plurnk/plurnk-mimetypes-grammar-c",
+    "version": "2.0.0",
+    "description": "Pre-built tree-sitter-c WASM grammar for @plurnk/plurnk-mimetypes.",
+    "type": "module",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "exports": {
+        ".": {
+            "default": "./index.js"
+        },
+        "./package.json": "./package.json",
+        "./c.wasm": "./c.wasm"
+    },
+    "files": [
+        "c.wasm",
+        ".grammar-source",
+        ".grammar-pin",
+        "index.js",
+        "README.md"
+    ],
+    "scripts": {
+        "build:wasm": "node scripts/build-wasm.mjs",
+        "verify:wasm": "node scripts/verify-wasm.mjs",
+        "update:pin": "node scripts/update-pin.mjs",
+        "update": "npm run update:pin && npm run build:wasm && npm run verify:wasm",
+        "test": "npm run verify:wasm"
+    },
+    "devDependencies": {
+        "tree-sitter-cli": "0.27.3"
+    },
+    "peerDependencies": {
+        "web-tree-sitter": "^0.25.0 || ^0.26.0 || ^0.27.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/plurnk/plurnk-mimetypes-extra.git",
+        "directory": "plurnk-mimetypes-grammar-c"
+    },
+    "homepage": "https://github.com/plurnk/plurnk-mimetypes-extra/tree/main/plurnk-mimetypes-grammar-c#readme",
+    "keywords": [
+        "plurnk",
+        "mimetype",
+        "tree-sitter",
+        "wasm",
+        "c"
+    ],
+    "bugs": {
+        "url": "https://github.com/plurnk/plurnk-mimetypes-extra/issues"
+    }
+}

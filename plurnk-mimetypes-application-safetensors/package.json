@@ -1,0 +1,68 @@
+{
+    "name": "@plurnk/plurnk-mimetypes-application-safetensors",
+    "version": "2.0.1",
+    "description": "application/x-safetensors (safetensors model weights) mimetype handler for plurnk-service. Reads the JSON header into a tensor inventory without loading weights. Hand-rolled, no parser dependency.",
+    "type": "module",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=26"
+    },
+    "plurnk": {
+        "kind": "mimetype",
+        "binary": true,
+        "handlers": [
+            {
+                "name": "application/x-safetensors",
+                "glyph": "🔢",
+                "extensions": [
+                    ".safetensors"
+                ],
+                "revision": "1"
+            }
+        ]
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist/**/*",
+        "README.md"
+    ],
+    "scripts": {
+        "test:lint": "tsc --noEmit",
+        "test:unit": "npm run build:dist && node --test --env-file-if-exists=../node_modules/@plurnk/plurnk-mimetypes/.env.defaults --env-file-if-exists=node_modules/@plurnk/plurnk-mimetypes/.env.defaults src/**/*.test.ts",
+        "test": "npm run test:lint && npm run test:unit",
+        "build:dist": "tsc -p tsconfig.build.json",
+        "build": "npm run build:dist",
+        "prepublishOnly": "npm test"
+    },
+    "devDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.2.2",
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2"
+    },
+    "peerDependencies": {
+        "@plurnk/plurnk-mimetypes": "^3.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/plurnk/plurnk-mimetypes-extra.git",
+        "directory": "plurnk-mimetypes-application-safetensors"
+    },
+    "homepage": "https://github.com/plurnk/plurnk-mimetypes-extra/tree/main/plurnk-mimetypes-application-safetensors#readme",
+    "keywords": [
+        "plurnk",
+        "mimetype",
+        "safetensors"
+    ],
+    "bugs": {
+        "url": "https://github.com/plurnk/plurnk-mimetypes-extra/issues"
+    }
+}
