@@ -44,12 +44,12 @@
         "prepublishOnly": "npm test"
     },
     "devDependencies": {
-        "@plurnk/plurnk-mimetypes": "^3.2.2",
+        "@plurnk/plurnk-mimetypes": "^13.0.0",
         "@types/node": "^26.6.12",
         "typescript": "^7.0.2"
     },
     "peerDependencies": {
-        "@plurnk/plurnk-mimetypes": "^3.0.0"
+        "@plurnk/plurnk-mimetypes": "^13.0.0"
     },
     "repository": {
         "type": "git",
