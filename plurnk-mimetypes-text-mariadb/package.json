@@ -58,7 +58,7 @@
     "devDependencies": {
         "@plurnk/plurnk-mimetypes": "^13.0.0",
         "@types/node": "^26.6.12",
-        "antlr-ng": "^1.0.10",
+        "antlr-ng": "^1.0.11",
         "typescript": "^7.0.2"
     },
     "peerDependencies": {
