@@ -43,7 +43,7 @@
         "prepublishOnly": "npm test"
     },
     "dependencies": {
-        "@cucumber/gherkin": "^43.1.1"
+        "@cucumber/gherkin": "^43.1.2"
     },
     "devDependencies": {
         "@plurnk/plurnk-mimetypes": "^13.0.0",
