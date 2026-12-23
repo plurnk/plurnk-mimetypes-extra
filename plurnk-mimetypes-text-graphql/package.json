@@ -49,7 +49,7 @@
         "antlr4ng": "^3.1.0"
     },
     "devDependencies": {
-        "@plurnk/plurnk-mimetypes": "^14.1.0",
+        "@plurnk/plurnk-mimetypes": "^14.2.0",
         "@types/node": "^26.6.12",
         "antlr-ng": "^1.0.11",
         "typescript": "^7.1.2"
