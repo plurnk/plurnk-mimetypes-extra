@@ -1,6 +1,6 @@
 {
     "name": "@plurnk/plurnk-mimetypes-grammar-php",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Pre-built tree-sitter-php WASM grammar for @plurnk/plurnk-mimetypes.",
     "type": "module",
     "license": "MIT",
