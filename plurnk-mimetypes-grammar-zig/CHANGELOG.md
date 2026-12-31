@@ -1,5 +1,9 @@
 # @plurnk/plurnk-mimetypes-grammar-zig
 
+## 2.0.1
+
+- Advance upstream `tree-sitter-zig` pin to `v2.0.0` (`6cf5c45cdfea`) and rebuild `zig.wasm`.
+
 ## 2.0.0
 
 - Establish independent SemVer: releases reflect changes to this package, not matching platform versions.
