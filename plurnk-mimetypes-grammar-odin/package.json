@@ -1,6 +1,6 @@
 {
     "name": "@plurnk/plurnk-mimetypes-grammar-odin",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Pre-built tree-sitter-odin WASM grammar for @plurnk/plurnk-mimetypes.",
     "type": "module",
     "license": "MIT",
